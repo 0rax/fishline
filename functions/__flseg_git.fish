@@ -9,17 +9,21 @@ function __flseg_git
         set -l ahead 0
         set -l behind 0
         set -l branch (git rev-parse --abbrev-ref HEAD 2> /dev/null)
+        set -l branch_status $status
         set -l remote (git config branch.$branch.remote 2> /dev/null)
 
-        if [ "$status" -ne 0 ] # Repository is empty
+        if [ "$branch_status" -ne 0 ] # Repository is empty
             set branch (git status —porcelain -b | head -n1 | cut -d' ' -f 3-)
             set detached 1
         else if [ "$branch" = "HEAD" ] # Repository is detached on tags / commit
             set branch (git describe --tags --exact-match 2> /dev/null; or git log --format=%h --abbrev-commit -1 2> /dev/null)
             set detached 1
-        else if git rev-parse --verify --quiet origin/$branch 2> /dev/null >> /dev/null
+        else if git rev-parse --verify --quiet $remote/$branch 2> /dev/null >> /dev/null
             set ahead (git rev-list $remote/$branch..$branch | wc -l)
             set behind (git rev-list $branch..$remote/$branch | wc -l)
+            #         else if git rev-parse --verify --quiet origin/$branch 2> /dev/null >> /dev/null
+            #            set ahead (git rev-list origin/$branch..$branch | wc -l)
+            #            set behind (git rev-list $branch..origin/$branch | wc -l)
         end
 
         # http://git-scm.com/docs/git-status

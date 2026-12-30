@@ -10,8 +10,8 @@ function __flseg_exectime
         __fishline_segment $FLCLR_EXECTIME_BG $FLCLR_EXECTIME_FG
 
         set -l ms (math "$duration%1000")
-        if [ $duration -gt 36000000 ]
-            set -l h   (math --scale=0 "$duration/36000000")
+        if [ $duration -gt 3600000 ]
+            set -l h   (math --scale=0 "$duration/3600000")
             set -l min (math --scale=0 "$duration/60000%60")
             printf "%sh %sm" $h $min
         else if [ $duration -gt 60000 ]

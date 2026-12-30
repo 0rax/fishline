@@ -18,9 +18,9 @@ function __flseg_git
         else if [ "$branch" = "HEAD" ] # Repository is detached on tags / commit
             set branch (git describe --tags --exact-match 2> /dev/null; or git log --format=%h --abbrev-commit -1 2> /dev/null)
             set detached 1
-        else if git rev-parse --verify --quiet $remote/$branch 2> /dev/null >> /dev/null
-            set ahead (git rev-list $remote/$branch..$branch | wc -l)
-            set behind (git rev-list $branch..$remote/$branch | wc -l)
+        else if git rev-parse --verify --quiet "$remote/$branch" 2> /dev/null >> /dev/null
+            set ahead (git rev-list "$remote/$branch..$branch" | wc -l)
+            set behind (git rev-list "$branch..$remote/$branch" | wc -l)
         end
 
         # http://git-scm.com/docs/git-status

@@ -10,7 +10,7 @@ function __flseg_git
         set -l behind 0
         set -l branch (git rev-parse --abbrev-ref HEAD 2> /dev/null)
         set -l branch_status $status
-        set -l remote (git config branch.$branch.remote 2> /dev/null)
+        set -l remote (git config "branch.$branch.remote" 2> /dev/null || echo "origin")
 
         if [ "$branch_status" -ne 0 ] # Repository is empty
             set branch (git status —porcelain -b | head -n1 | cut -d' ' -f 3-)
@@ -21,9 +21,6 @@ function __flseg_git
         else if git rev-parse --verify --quiet $remote/$branch 2> /dev/null >> /dev/null
             set ahead (git rev-list $remote/$branch..$branch | wc -l)
             set behind (git rev-list $branch..$remote/$branch | wc -l)
-            #         else if git rev-parse --verify --quiet origin/$branch 2> /dev/null >> /dev/null
-            #            set ahead (git rev-list origin/$branch..$branch | wc -l)
-            #            set behind (git rev-list $branch..origin/$branch | wc -l)
         end
 
         # http://git-scm.com/docs/git-status
